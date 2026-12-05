@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Nat}{\mathbb N}\newcommand{\Can}{2^{\mathbb N}}\newcommand{\B}{2^{<\mathbb N}}
+\newcommand{\WKL}{\mathsf{WKL}}\newcommand{\RCA}{\mathsf{RCA}_0}
+\newcommand{\choiceN}{\mathsf C_{\mathbb N}}\newcommand{\eqW}{\equiv_{\mathrm W}}
+\newcommand{\leW}{\leq_{\mathrm W}}\newcommand{\cyl}[1]{\lbrack #1\rbrack}
+\hypersetup{pdftitle={The cost of a second path through a positive-dimensional tree},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The cost of a second path through a positive-dimensional tree\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+Wei Wang asks what becomes of three perfect-subtree principles when positive measure is replaced by positive dimension. For Hausdorff dimension on binary trees with the finite-cover definition, all three are equivalent over $\RCA$ to weak König's lemma. Their uniform strength is different from that of selecting a single path. Two distinct paths, countably many distinct paths, a perfect subtree, and a positive-dimensional perfect subtree all have Weihrauch degree $\choiceN\times\WKL$. The lower bound already holds for perfect null closed sets of Hausdorff dimension one in every nonempty relatively open subset, even with a computable point specified. An explicit exponent and a positive lower bound for its content reduce the degree to $\WKL$. We give direct tree constructions for the upper and lower bounds.
+
+\section{The question}
+A closed subset of Cantor space may look thin to a fair coin and thick to every smaller dimension. Fix infinitely many bits of a sequence on a set of positions of density zero. The resulting closed set has measure zero. Its free bits still give Hausdorff dimension one, and the prescribed bits can carry an entire oracle. We use this freedom twice, to encode an arbitrary path problem and to force a second path to disclose an integer.
+
+In Problem 11 of the 2025 Tianyuan workshop \cite{wang}, Wei Wang asks to replace positive measure by positive dimension in the following three conclusions for a binary tree: a sequence of pairwise distinct paths ($P^-$), a perfect subtree ($P$), and a perfect subtree that still satisfies the positivity condition ($P^+$). Here dimension means classical Hausdorff dimension for the usual Cantor metric. We specify below the tree-level definition over a weak base theory. The separate positive-measure question in Problem 10 is outside the scope of these results.
+
+Our input is a tree $T\subseteq\B$, closed under prefixes, with membership supplied, or equivalently a negative name for the closed set $[T]\subseteq\Can$ for our uniform problems. A negative name enumerates cylinders covering its complement. From such a name, a decidable tree with the same paths is obtained by retaining a word $\sigma$ if none of the forbidden prefixes of $\sigma$ has been announced by stage $|\sigma|$. An output perfect tree is supplied by its characteristic function: it is nonempty and each of its nodes has two incompatible extensions in it. It is in particular pruned, meaning that every node has a successor. A pruned tree whose paths belong to $[T]$ is a subtree of the original $T$.
+
+Write $D_1,D_2,D_\omega,D_P,D_{P^+}$ for the problems of selecting, respectively, one path, two distinct paths, a sequence of pairwise distinct paths, a perfect subtree, and a positive-dimensional perfect subtree of a positive-dimensional input. $\WKL$ selects a path in an infinite binary tree, and $\choiceN$ selects an integer from a nonempty subset of $\Nat$ presented by enumerating its complement. A Weihrauch reduction is an algorithm making one oracle call, with computable preprocessing and postprocessing. The product permits independent calls in parallel. We write $\WKL_0$ for the subsystem of second-order arithmetic, reserving $\WKL$ for the uniform problem.
+
+\begin{theorem}\label{main}
+Over $\RCA$, the Hausdorff-dimension versions of $P^-,P,P^+$ are each equivalent to $\WKL_0$, with positivity given by the finite-cover condition below. Uniformly,
+\[
+ D_1\eqW\WKL\ <_{\mathrm W}\ \choiceN\times\WKL
+ \eqW D_2\eqW D_\omega\eqW D_P\eqW D_{P^+}.
+\]
+The common lower bound for the last four problems persists on perfect null inputs of local Hausdorff dimension one everywhere, with $0^\omega$ supplied as a distinguished path. Here local dimension one means that every nonempty relatively open subset has dimension one.
+\end{theorem}
+
+Pauly and Fouché \cite{pf} had already identified compact choice as the degree of selecting one point from a positive- or full-dimensional closed subset of the unit interval. They also identified $\choiceN\times\WKL$ for constructing nonzero flows and Frostman measures and developed effective restrictions of measures with controlled support. Our upper bound uses the same flow principle. The lower bound detects the full product from just two points, on the restricted class in Theorem~\ref{main}, without taking a measure as output. Gruner and Reimann \cite{gr} investigate a different refinement in which a prescribed Hausdorff measure is required to be positive and finite. Here we ask the subtree to retain \emph{positive dimension}.
+
+\section{A finite test for positive dimension}
+For $x\ne y$, the distance between them is $2^{-j}$, where $j$ is the first coordinate of disagreement, indexed from zero. A word of length $k$ determines a cylinder of diameter $2^{-k}$. Use rational exponents $0<s<1$ and rational capacities
+\[
+ w_s(k)=2^{-\lfloor sk\rfloor},\qquad 2^{-sk}\le w_s(k)<2\cdot2^{-sk}.
+\]
+At depth $m$ a cut is a finite prefix-free family of words of lengths at most $m$ covering all words of $T$ of length $m$ by prefixes. We say $(s,c)$ is a certificate if $0<c\le1$ is rational and every cut at every finite depth has total $w_s$-cost at least $c$. This is an arithmetical assertion about finite strings. A cost-minimizing cut is found by finite recursion. Give surviving leaves their capacity, missing leaves zero, and at each internal node take the minimum of its capacity and the sum of the two child values. The root value is the minimum cut cost: a cover may use the root, or cover the two child subtrees separately. The same recursion gives the maximum transferable mass. A rational mass at most the root value splits between the children in rational amounts not exceeding their respective values, down to the bottom level.
+
+\begin{lemma}\label{flow}
+Classically $[T]$ has positive Hausdorff dimension precisely when it has a certificate. For a supplied certificate there exists a flow $f$ with $f(\varnothing)=c$, supported on $T$, satisfying
+\[
+ 0\le f(\sigma)\le w_s(|\sigma|),\qquad
+ f(\sigma)=f(\sigma0)+f(\sigma1).
+\]
+One call to $\WKL$ suffices uniformly.
+\end{lemma}
+\begin{proof}
+If $\dim_H[T]>s$, its $s$-dimensional cylinder content, the infimum of the costs of all cylinder covers without a scale restriction, is positive. In fact, content zero would give covers of arbitrarily small cost, whose individual diameters must then be arbitrarily small, giving Hausdorff measure zero. Cylinder covers compute the same positivity in the Cantor metric: a set of positive diameter is contained in a cylinder of that diameter, and countably many singleton terms can be covered at arbitrarily small total cost. Every finite tree cut covers $[T]$, so any smaller positive rational $c$ is a certificate.
+
+Conversely, take a certificate. The set of candidates $f$ is closed in the computably compact cube $[0,1]^{\B}$. Finite subfamilies of the displayed equations, capacity bounds, and zero requirements outside $T$ are feasible by the finite recursion at a depth containing all affected words and children. Compactness therefore supplies a flow. Uniformly, code all coordinates by interleaved binary expansions. Violations of the conditions enumerate an open set of invalid codes, and closed choice in Cantor space is $\WKL$. The cylinder masses of $f$ give a measure of total mass $c$ on $[T]$. For any cylinder cover of $[T]$ its total $s$-cost is at least $c/2$ by the capacity inequality. Thus $\dim_H[T]\ge s$.
+\end{proof}
+
+\section{Extracting a perfect tree with decidable membership}
+A flow may assign an arbitrarily small positive real to a word. Testing those values for equality to zero would introduce an unnecessary jump. The strict slack in the following construction decides every membership question.
+
+\begin{lemma}\label{thin}
+Given the flow of Lemma~\ref{flow} and any rational $0<a<f(\varnothing)$, one can compute a perfect subtree $S$ with a certificate $(s,a)$.
+\end{lemma}
+\begin{proof}
+Set $q_\varnothing=a$. If $q_\sigma=0$ assign both children zero. Otherwise maintain $q_\sigma<f(\sigma)$ and search over rational nonnegative pairs $u+v=q_\sigma$ until every \emph{positive} entry is certified strictly below the corresponding child mass. This is a dovetailed search using strict comparisons to named reals. A witness exists: when both masses are positive the strict feasible interval for the first entry has an interior point after imposing the two nonnegative bounds; if one mass is zero, the whole charge fits strictly in the other. Set the child charges equal to this rational pair.
+
+Membership in $S=\{\sigma:q_\sigma>0\}$ is decidable from the flow. Every retained node has a retained child. If it had no two incompatible extensions, its entire charge would persist unchanged on a unique chain at every deeper level, contradicting $q_\tau\le w_s(|\tau|)\to0$. For every finite cut of $S$, conservation at finite depth shows that the sum of the charges on the cut is $a$ (taking charges zero off $S$). Its cost is at least $a$. Finally every retained word belongs to $T$ because its flow mass is positive.
+\end{proof}
+
+With no certificate supplied, enumerate all candidate rational pairs $(s,c)$. Pairs failing the cut test can be eliminated by finite search. In parallel prepare, for \emph{each} pair, a negative code for its closed set of flows. Some of these sets may be empty. To give a single $\WKL$ call a valid input, approximate each code by decreasing finite clopen sets of binary names, starting at all of Cantor space. If the next approximation is empty, freeze the preceding nonempty approximation forever. This finite test is effective. For each valid pair the original closed set is unchanged. Interleaving the countably many now nonempty compact problems gives one compact choice instance. Independently use $\choiceN$ to select a surviving pair. Its flow coordinate and Lemma~\ref{thin} give the required output. This proves $D_{P^+}\leW\choiceN\times\WKL$.
+
+A perfect tree computes a sequence of distinct paths. Build a map on finite binary words sending the root to the root and each sibling pair to two incompatible proper extensions in the tree, using finite search. Apply the resulting Cantor embedding to the computable paths $0^j10^\omega$, $j\in\Nat$. Forgetting all but two outputs gives the reductions $D_2\leW D_\omega\leW D_P\leW D_{P^+}$.
+
+\section{What the second path reveals}
+Take as input to $\choiceN\times\WKL$ a negatively given nonempty set $E\subseteq\Nat$ and an infinite binary tree $U$. Index bit positions from zero. In a tail sequence place a copy of a path of $U$ in positions $2^{2i+2}$, put zeros in positions $2^{2i+3}$, and leave all other positions free. Call the resulting closed set $L(U)$. Its complement is effectively open relative to $U$. The prescribed zero positions make $L(U)$ null. Its path digits still reconstruct a member of $[U]$ by a fixed projection.
+
+Every nonempty relative cylinder of $L(U)$ has dimension one. Fix one compatible path of $U$ extending the finitely many prescribed path digits. With this path fixed, the number of free digits among the first $k$ is $k-O(\log(k+2))$. After any fixed initial segment, the fair product distribution on the remaining free digits assigns at most $C_t2^{-tk}$ to a cylinder of length $k$, for every $t<1$ and an appropriate constant $C_t$. The mass bound proves the assertion, and the free digits give two incompatible continuations arbitrarily far along each branch.
+
+Let $\langle n,j\rangle$ be a computable pairing of $\Nat^2$ onto $\Nat$, and put
+\[
+ F(E,U)=\{0^\omega\}\ \cup\
+ \bigcup_{n\in E,\ j\in\Nat} 0^{\langle n,j\rangle}1\, L(U).
+\]
+A nonzero point names its unique column at its first $1$. A forbidden column is eventually recognized from the complement of $E$, and a surviving column uses the negative test for $L(U)$. These tests give a negative name for $F$ uniformly. Since each surviving $n$ has arbitrarily long columns, every neighborhood of $0^\omega$ contains a whole copy of $L(U)$. Hence $F$ is perfect, null, and everywhere locally of dimension one. The constant zero path is available in advance.
+
+Given any two distinct paths in $F$, wait in parallel for a $1$ on either path. Its position decodes a pair $(n,j)$ with $n\in E$. Project the same path's remaining tail onto the prescribed path coordinates to get a path of $U$. This single reduction proves $\choiceN\times\WKL\leW D_2$ with all the promised restrictions.
+
+One path always costs at most $\WKL$, and the tail construction $L(U)$ gives the reverse reduction when no distinguished path is supplied. For strictness, compact choice cannot uniformly choose from nonempty co-enumerated subsets of $\Nat$. Here is the continuity argument. Suppose such a reduction existed and feed it the name enumerating no exclusions. On the compact set of legal oracle answers the integer-valued postprocessor is continuous. Finitely many basic neighborhoods of answers suffice, with a common finite length of input and a finite bound $M$ for the outputs on these neighborhoods. The compact oracle set lies inside their union. The finite exclusions witnessing this inclusion have already been enumerated by some finite stage, so a sufficiently long initial segment of the original input forces all legal oracle answers into the same union. Extend this segment to an input excluding $0,\ldots,M$. Its required answer exceeds $M$, a contradiction.
+
+\section{The role of a quantitative bound}
+\begin{corollary}
+On trees supplied with a valid $(s,c)$, each of the five unmarked problems has degree $\WKL$. This already holds on the subclass with fixed rational parameters $0<s<1$ and $0<c\le1$. If only the exponent $s$ and positivity of its content are given, the four problems from $D_2$ upwards still have degree $\choiceN\times\WKL$.
+\end{corollary}
+\begin{proof}
+The supplied bound gives the upper reduction by the two flow lemmas. For the lower bound, code the path bits of $U$ at positions $L-1,2L-1,\dots$, where $1-1/L\ge s$. At level $k$ at least $k-\lfloor k/L\rfloor\ge sk$ bits are free. Fixing a path gives a unit-mass distribution with every cylinder bounded by $2^{-sk}$. Thus even $c=1$ is valid, and every selected path decodes a path of $U$. For the last assertion the sets $F(E,U)$ have dimension one, hence positive $s$-content, for every fixed $s<1$; the lower reduction is unchanged.
+\end{proof}
+
+For the reverse mathematics assertion, positivity asserts the existence of rational witnesses $s,c$ such that every finite cut at every depth has cost at least $c$. In $\WKL_0$ take these witnesses. The finite recursion and finite feasibility proof use rational arithmetic in $\RCA$. The constraints defining flows are closed subsets of the coded compact cube. Their finite intersections contain the rational solutions constructed in Lemma~\ref{flow}. Compactness in $\WKL_0$ supplies a code for a flow satisfying all the constraints. The search of Lemma~\ref{thin} terminates relative to it, and recursive comprehension gives the perfect subtree with its finite-cut certificate. This proves $P^+$. The reductions to $P$ and $P^-$ use only finite searches in a given perfect tree.
+
+For the reversal no path of $U$ may be presupposed. Form the periodic code tree just used, choosing $L=2$ and $s=1/2$. For any finite depth $k$, choose \emph{one finite word} of $U$ of length $\lfloor k/2\rfloor$, which exists since $U$ is infinite. Fix these coded digits and distribute unit mass over the free digits through depth $k$. Every prefix of length $\ell\le k$ then has mass at most $2^{-\lceil\ell/2\rceil}\le w_{1/2}(\ell)$. Every cut costs at least one. This proves the certificate in $\RCA$ without choosing a sequence of compatible words. Any of the three conclusions yields a single path of the code tree; projecting its fixed positions gives a path of $U$. This finishes Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{wang} G. Barmpalias et al., \emph{Open Problems in Computability Theory and Descriptive Set Theory}, 2025, W. Wang, Problem 11. \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
+\bibitem{pf} A. Pauly and W. L. Fouché, \emph{How constructive is constructing measures?}, Journal of Logic and Analysis \textbf{9} (2017), paper c3, 1--30. \href{https://doi.org/10.4115/jla.2017.9.c3}{doi:10.4115/jla.2017.9.c3}.
+\bibitem{gr} E. Gruner and J. Reimann, \emph{A Baire Category Approach to Besicovitch's Theorem and Measure Regularity}, 2026. \href{https://arxiv.org/abs/2602.00940}{arXiv:2602.00940}.
+\end{thebibliography}
+\smallskip\noindent\small\textbf{Research process.} This article is part of the author's project on questions from published mathematical problem lists. Astra assisted with the sparse coding, the flow argument, the comparison with existing work, and the preparation of the manuscript.
+\end{document}

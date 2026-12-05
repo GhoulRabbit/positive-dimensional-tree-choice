@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when referring to the result."
+type: generic
+title: "The cost of a second path through a positive-dimensional tree"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+version: "1.0"
+date-released: "2026-12-06"
+url: "https://ghoulrabbit.github.io/positive-dimensional-tree-choice/"
+repository-code: "https://github.com/GhoulRabbit/positive-dimensional-tree-choice"
