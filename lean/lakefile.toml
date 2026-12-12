@@ -1,0 +1,47 @@
+name = "positive_tree_choice"
+version = "2.0.0"
+defaultTargets = ["DimMain"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "DimMain"
+roots = [
+  "DimBranches",
+  "DimCharge",
+  "DimChoice",
+  "DimCofinal",
+  "DimCompact",
+  "DimCube",
+  "DimCut",
+  "DimDecision",
+  "DimDouble",
+  "DimExact",
+  "DimForcing",
+  "DimFreeze",
+  "DimHalf",
+  "DimLocal",
+  "DimMain",
+  "DimNull",
+  "DimOrder",
+  "DimOutput",
+  "DimPerfect",
+  "DimProtocol",
+  "DimRates",
+  "DimReader",
+  "DimReverse",
+  "DimRows",
+  "DimSame",
+  "DimSelect",
+  "DimSparse",
+  "DimStream",
+  "DimSystem",
+  "DimTail",
+  "DimWait"
+]
