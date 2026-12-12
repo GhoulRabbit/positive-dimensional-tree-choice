@@ -1,6 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
 \setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
@@ -12,23 +12,37 @@
 \newcommand{\choiceN}{\mathsf C_{\mathbb N}}\newcommand{\eqW}{\equiv_{\mathrm W}}
 \newcommand{\leW}{\leq_{\mathrm W}}\newcommand{\cyl}[1]{\lbrack #1\rbrack}
 \hypersetup{pdftitle={The cost of a second path through a positive-dimensional tree},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Ex}{\mathsf{Exact}}
+\newcommand{\Opt}{\mathsf{Opt}}
+\newcommand{\Dim}{\mathsf{SameDim}}
+\newcommand{\All}{\mathsf{All}}
+\newcommand{\Fin}{\mathsf{Fin}}
+\newcommand{\LTwo}{\lim\star\lim}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\Emp}{\varnothing}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\mysec}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The cost of a second path through a positive-dimensional tree\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
-Wei Wang asks what becomes of three perfect-subtree principles when positive measure is replaced by positive dimension. For Hausdorff dimension on binary trees with the finite-cover definition, all three are equivalent over $\RCA$ to weak König's lemma. Their uniform strength is different from that of selecting a single path. Two distinct paths, countably many distinct paths, a perfect subtree, and a positive-dimensional perfect subtree all have Weihrauch degree $\choiceN\times\WKL$. The lower bound already holds for perfect null closed sets of Hausdorff dimension one in every nonempty relatively open subset, even with a computable point specified. An explicit exponent and a positive lower bound for its content reduce the degree to $\WKL$. We give direct tree constructions for the upper and lower bounds.
+Wei Wang asks how the perfect-subtree principles change when dimension replaces measure. With positive Hausdorff dimension expressed by finite tree cuts, the three principles are equivalent over $\RCA$ to weak König's lemma. Uniformly, two distinct paths cost as much as a positive-dimensional perfect subtree, namely $\choiceN\times\WKL$. We then classify three demands on the subtree. Preserving a supplied positive content bound exactly has degree $\lim$. Preserving the unknown content has degree $\LTwo$. Merely preserving the dimension also has degree $\LTwo$, even for null inputs of known dimension one with a marked point and a fixed lower content bound. In fact one can preserve every positive power content and measure simultaneously at this cost. The exact and dimension-preserving principles are equivalent to arithmetical comprehension.
 
 \section{The question}
-A closed subset of Cantor space may look thin to a fair coin and thick to every smaller dimension. Fix infinitely many bits of a sequence on a set of positions of density zero. The resulting closed set has measure zero. Its free bits still give Hausdorff dimension one, and the prescribed bits can carry an entire oracle. We use this freedom twice, to encode an arbitrary path problem and to force a second path to disclose an integer.
+A closed set can have measure zero and still have dimension one in every relative neighborhood. Fix infinitely many digits on a set of positions of density zero. The remaining digits give full dimension. The fixed digits can carry a path through an arbitrary infinite binary tree. Placing such copies near one specified point creates a cheap first answer and a much more informative second one.
 
-In Problem 11 of the 2025 Tianyuan workshop \cite{wang}, Wei Wang asks to replace positive measure by positive dimension in the following three conclusions for a binary tree: a sequence of pairwise distinct paths ($P^-$), a perfect subtree ($P$), and a perfect subtree that still satisfies the positivity condition ($P^+$). Here dimension means classical Hausdorff dimension for the usual Cantor metric. We specify below the tree-level definition over a weak base theory. The separate positive-measure question in Problem 10 is outside the scope of these results.
+There is a further distinction even for a single perfect subtree. Suppose its input has dimension one and the dimension is given to us. Must we spend any extra computational power to preserve that number? A direct calculation of dimension would be irrelevant on these inputs. The obstruction lies in the branching decisions made by \emph{every} full-dimensional solution.
+
+In Problem 11 of the 2025 Tianyuan workshop \cite[Section~5, pp.~4--5]{wang}, Wei Wang asks to replace positive measure by positive dimension in the following three conclusions for a binary tree: a sequence of pairwise distinct paths ($P^-$), a perfect subtree ($P$), and a perfect subtree that still satisfies the positivity condition ($P^+$). Here dimension means classical Hausdorff dimension for the usual Cantor metric. We specify below the tree-level definition over a weak base theory. The separate positive-measure question in Problem 10 is outside the scope of these results.
 
 Our input is a tree $T\subseteq\B$, closed under prefixes, with membership supplied, or equivalently a negative name for the closed set $[T]\subseteq\Can$ for our uniform problems. A negative name enumerates cylinders covering its complement. From such a name, a decidable tree with the same paths is obtained by retaining a word $\sigma$ if none of the forbidden prefixes of $\sigma$ has been announced by stage $|\sigma|$. An output perfect tree is supplied by its characteristic function: it is nonempty and each of its nodes has two incompatible extensions in it. It is in particular pruned, meaning that every node has a successor. A pruned tree whose paths belong to $[T]$ is a subtree of the original $T$.
 
 Write $D_1,D_2,D_\omega,D_P,D_{P^+}$ for the problems of selecting, respectively, one path, two distinct paths, a sequence of pairwise distinct paths, a perfect subtree, and a positive-dimensional perfect subtree of a positive-dimensional input. $\WKL$ selects a path in an infinite binary tree, and $\choiceN$ selects an integer from a nonempty subset of $\Nat$ presented by enumerating its complement. A Weihrauch reduction is an algorithm making one oracle call, with computable preprocessing and postprocessing. The product permits independent calls in parallel. We write $\WKL_0$ for the subsystem of second-order arithmetic, reserving $\WKL$ for the uniform problem.
 
+The first result is from the original version of this paper \cite{v1}.
 \begin{theorem}\label{main}
 Over $\RCA$, the Hausdorff-dimension versions of $P^-,P,P^+$ are each equivalent to $\WKL_0$, with positivity given by the finite-cover condition below. Uniformly,
 \[
@@ -38,9 +52,36 @@ Over $\RCA$, the Hausdorff-dimension versions of $P^-,P,P^+$ are each equivalent
 The common lower bound for the last four problems persists on perfect null inputs of local Hausdorff dimension one everywhere, with $0^\omega$ supplied as a distinguished path. Here local dimension one means that every nonempty relatively open subset has dimension one.
 \end{theorem}
 
-Pauly and Fouché \cite{pf} had already identified compact choice as the degree of selecting one point from a positive- or full-dimensional closed subset of the unit interval. They also identified $\choiceN\times\WKL$ for constructing nonzero flows and Frostman measures and developed effective restrictions of measures with controlled support. Our upper bound uses the same flow principle. The lower bound detects the full product from just two points, on the restricted class in Theorem~\ref{main}, without taking a measure as output. Gruner and Reimann \cite{gr} investigate a different refinement in which a prescribed Hausdorff measure is required to be positive and finite. Here we ask the subtree to retain \emph{positive dimension}.
+The product in Theorem~\ref{main} is already familiar from the computation of nonzero flows and Frostman measures. Pauly and Fouché \cite[Theorem~39 and Corollary~57]{pf} obtained those degrees, and their Corollary~47 treats choice of one point in the unit interval under dimension promises. We adapt their accumulating copies \cite[Lemma~55]{pf} to two arbitrary points. Repeating the copies makes even the marked point non-isolated. Sparse coding imposes both nullity and full local dimension.
 
-\section{A finite test for positive dimension}
+\subsection{What must a perfect subtree preserve?}
+At each level $k$ give a binary cylinder the weight $w_s(k)=2^{-\lfloor sk\rfloor}$, where $0<s<1$ is rational. Write $\vol_s(T)$ for the infimum of finite cut costs, as defined in Section~\ref{finite}. Consider the following tasks, all with a perfect subtree $S\subseteq T$ as output.
+\begin{itemize}
+\item $\Ex_s(c)$ has a supplied bound $0<c\le\vol_s(T)$ and requires $\vol_s(S)\ge c$.
+\item $\Opt_s$ has the promise $\vol_s(T)>0$ and requires $\vol_s(S)=\vol_s(T)$. Neither the input nor the output need give the value.
+\item $\Dim$ requires $\dim_H[S]=\dim_H[T]$ on positive-dimensional inputs.
+\item $\All$ requires $[T]\setminus[S]$ to have Hausdorff dimension zero, with the empty set allowed. Again the input has positive dimension.
+\end{itemize}
+Dimension zero of the discarded set ensures equality of Hausdorff measures and contents at every positive exponent, also after intersection with any fixed set. Here and below, Hausdorff content allows covers at unrestricted scales.
+
+\begin{theorem}\label{results}
+For fixed rationals $0<s<1$ and $0<c\le1$,
+\[
+ \Ex_s(c)\eqW\lim,\qquad
+ \Opt_s\eqW\Dim\eqW\All\eqW\LTwo.
+\]
+The exact lower bound holds with the additional promise $\vol_s(T)=c$. The optimal lower bound allows any fixed prior lower bound strictly below one. The two content classifications also hold with the unrounded costs $2^{-sk}$.
+
+For $\Dim$ the input may be restricted to null closed sets of \emph{known} dimension one, with $0^\omega$ marked and $\vol_s(T)=1$. More generally any fixed rational dimension $0<r\le1$ can be imposed, with zero $r$-dimensional measure and $\vol_s(T)=1$ for a fixed $0<s<r$.
+
+Over $\RCA$, exact preservation at $s=1/2$ and $c=1$, preservation of the optimal $1/2$-content, and preservation of dimension are each equivalent to $\ACA$. For the last reversal it suffices to require a full-dimensional perfect subtree of a full-dimensional input.
+\end{theorem}
+
+The notation $\LTwo$ means two successive limit computations, with the second allowed to depend on the first. One and two successive limits have distinct degrees. The standard correspondences with jumps are recalled in Section~\ref{jumps}. The two conclusions concerning content may look surprising together. With a target in hand we can ask whether each prospective deletion leaves enough capacity. With no target we can test for local positive capacity, a more expensive question. The lower bounds separate these operations even though the output tree need give no numerical information explicitly.
+
+Theorem~\ref{results} concerns the selection of a subtree. Pauly and Fouché \cite[Theorems~37 and 48]{pf} classify maximum flow and the calculation of Hausdorff dimension, respectively. Their numerical results alone give no lower bound when only a tree is requested. For comparison, Chong, Li, Wang and Yang \cite[Proposition~2.2]{clwy} obtain low perfect subtrees of computable positive trees with arbitrarily small loss of positive measure. Wang \cite{jumps} studies the jumps of perfect subtrees under positivity requirements. Cipriani, Marcone and Valenti \cite{cmv} study the perfect kernel, which must retain every perfect part. Here even a positive-dimensional part may be dropped by $\Dim$ if the remaining dimension suffices. Gruner and Reimann \cite{gr} study regularity for prescribed Hausdorff measures.
+
+\section{A finite test for positive dimension}\label{finite}
 For $x\ne y$, the distance between them is $2^{-j}$, where $j$ is the first coordinate of disagreement, indexed from zero. A word of length $k$ determines a cylinder of diameter $2^{-k}$. Use rational exponents $0<s<1$ and rational capacities
 \[
  w_s(k)=2^{-\lfloor sk\rfloor},\qquad 2^{-sk}\le w_s(k)<2\cdot2^{-sk}.
@@ -68,7 +109,7 @@ A flow may assign an arbitrarily small positive real to a word. Testing those va
 Given the flow of Lemma~\ref{flow} and any rational $0<a<f(\varnothing)$, one can compute a perfect subtree $S$ with a certificate $(s,a)$.
 \end{lemma}
 \begin{proof}
-Set $q_\varnothing=a$. If $q_\sigma=0$ assign both children zero. Otherwise maintain $q_\sigma<f(\sigma)$ and search over rational nonnegative pairs $u+v=q_\sigma$ until every \emph{positive} entry is certified strictly below the corresponding child mass. This is a dovetailed search using strict comparisons to named reals. A witness exists: when both masses are positive the strict feasible interval for the first entry has an interior point after imposing the two nonnegative bounds; if one mass is zero, the whole charge fits strictly in the other. Set the child charges equal to this rational pair.
+Set $q_\varnothing=a$. If $q_\sigma=0$ assign both children zero. Otherwise maintain $q_\sigma<f(\sigma)$ and search over rational nonnegative pairs $u+v=q_\sigma$ until every \emph{positive} entry is certified strictly below the corresponding child mass. This is a dovetailed search using strict comparisons to named reals. A witness exists: when both masses are positive the strict feasible interval for the first entry has an interior point after imposing the two nonnegative bounds. If one mass is zero, the whole charge fits strictly in the other. Set the child charges equal to this rational pair.
 
 Membership in $S=\{\sigma:q_\sigma>0\}$ is decidable from the flow. Every retained node has a retained child. If it had no two incompatible extensions, its entire charge would persist unchanged on a unique chain at every deeper level, contradicting $q_\tau\le w_s(|\tau|)\to0$. For every finite cut of $S$, conservation at finite depth shows that the sum of the charges on the cut is $a$ (taking charges zero off $S$). Its cost is at least $a$. Finally every retained word belongs to $T$ because its flow mass is positive.
 \end{proof}
@@ -93,22 +134,232 @@ Given any two distinct paths in $F$, wait in parallel for a $1$ on either path. 
 
 One path always costs at most $\WKL$, and the tail construction $L(U)$ gives the reverse reduction when no distinguished path is supplied. For strictness, compact choice cannot uniformly choose from nonempty co-enumerated subsets of $\Nat$. Here is the continuity argument. Suppose such a reduction existed and feed it the name enumerating no exclusions. On the compact set of legal oracle answers the integer-valued postprocessor is continuous. Finitely many basic neighborhoods of answers suffice, with a common finite length of input and a finite bound $M$ for the outputs on these neighborhoods. The compact oracle set lies inside their union. The finite exclusions witnessing this inclusion have already been enumerated by some finite stage, so a sufficiently long initial segment of the original input forces all legal oracle answers into the same union. Extend this segment to an input excluding $0,\ldots,M$. Its required answer exceeds $M$, a contradiction.
 
-\section{The role of a quantitative bound}
+\section{Positive dimension with a quantitative bound}
 \begin{corollary}
 On trees supplied with a valid $(s,c)$, each of the five unmarked problems has degree $\WKL$. This already holds on the subclass with fixed rational parameters $0<s<1$ and $0<c\le1$. If only the exponent $s$ and positivity of its content are given, the four problems from $D_2$ upwards still have degree $\choiceN\times\WKL$.
 \end{corollary}
 \begin{proof}
-The supplied bound gives the upper reduction by the two flow lemmas. For the lower bound, code the path bits of $U$ at positions $L-1,2L-1,\dots$, where $1-1/L\ge s$. At level $k$ at least $k-\lfloor k/L\rfloor\ge sk$ bits are free. Fixing a path gives a unit-mass distribution with every cylinder bounded by $2^{-sk}$. Thus even $c=1$ is valid, and every selected path decodes a path of $U$. For the last assertion the sets $F(E,U)$ have dimension one, hence positive $s$-content, for every fixed $s<1$; the lower reduction is unchanged.
+We require the output to retain positive dimension, permitting any strict loss in the supplied content bound. The two flow lemmas give the upper reduction. For the lower bound, code the path bits of $U$ at positions $L-1,2L-1,\dots$, where $1-1/L\ge s$. At level $k$ at least $k-\lfloor k/L\rfloor\ge sk$ bits are free. Fixing a path gives a unit-mass distribution with every cylinder bounded by $2^{-sk}$. Thus even $c=1$ is valid, and every selected path decodes a path of $U$. For the last assertion the sets $F(E,U)$ have dimension one, hence positive $s$-content, for every fixed $s<1$. The lower reduction is unchanged.
 \end{proof}
 
 For the reverse mathematics assertion, positivity asserts the existence of rational witnesses $s,c$ such that every finite cut at every depth has cost at least $c$. In $\WKL_0$ take these witnesses. The finite recursion and finite feasibility proof use rational arithmetic in $\RCA$. The constraints defining flows are closed subsets of the coded compact cube. Their finite intersections contain the rational solutions constructed in Lemma~\ref{flow}. Compactness in $\WKL_0$ supplies a code for a flow satisfying all the constraints. The search of Lemma~\ref{thin} terminates relative to it, and recursive comprehension gives the perfect subtree with its finite-cut certificate. This proves $P^+$. The reductions to $P$ and $P^-$ use only finite searches in a given perfect tree.
 
-For the reversal no path of $U$ may be presupposed. Form the periodic code tree just used, choosing $L=2$ and $s=1/2$. For any finite depth $k$, choose \emph{one finite word} of $U$ of length $\lfloor k/2\rfloor$, which exists since $U$ is infinite. Fix these coded digits and distribute unit mass over the free digits through depth $k$. Every prefix of length $\ell\le k$ then has mass at most $2^{-\lceil\ell/2\rceil}\le w_{1/2}(\ell)$. Every cut costs at least one. This proves the certificate in $\RCA$ without choosing a sequence of compatible words. Any of the three conclusions yields a single path of the code tree; projecting its fixed positions gives a path of $U$. This finishes Theorem~\ref{main}.
+For the reversal no path of $U$ may be presupposed. Use $L=2$ and $s=1/2$, putting a coded digit first and a free digit second in each pair. For any finite depth $k$, choose \emph{one finite word} of $U$ of length $\lceil k/2\rceil$, which exists since $U$ is infinite. Fix these coded digits and distribute unit mass over the free digits through depth $k$. Every prefix of length $\ell\le k$ then has mass at most $2^{-\lfloor\ell/2\rfloor}=w_{1/2}(\ell)$. Every cut costs at least one. This proves the certificate in $\RCA$ without choosing a sequence of compatible words. Any of the three conclusions yields a single path of the code tree. Projecting its fixed positions gives a path of $U$. This finishes Theorem~\ref{main}.
+
+\section{Exact deletion and simultaneous preservation}\label{jumps}
+\subsection{The two limit operations}
+A call to $\lim$ takes a sequence of elements of Baire space which is eventually constant in each coordinate, and returns the coordinatewise limit. Equivalently, it answers a sequence of questions $\exists t\,p(i,t)$ for an input table of bits $p$. Approximating the answers by bounded search gives one direction. For the converse ask, in parallel for every coordinate and stage, whether that coordinate ever changes again. Search for a stage with a negative answer. This also proves the characterization by the relative halting set, or jump, of the input \cite[Theorem~6.7]{bgp}.
+
+Two successive limits are equivalent to answering, for an arbitrary input table $R$, all the questions
+\begin{equation}\label{double}
+ A(i)\quad\Longleftrightarrow\quad\exists j\,\forall t\ R(i,j,t)=1.
+\end{equation}
+One limit gives all the universal tests, and one more gives the existential answers. Conversely a computation with two such calls can use the second jump of the input. For the halting question relative to the first jump, guess a finite halting transcript together with halting witnesses for all positive oracle replies. Correctness of all negative replies is a universal test. This gives the form \eqref{double}, uniformly in the input. The ordinary diagonal argument for the halting set relative to the first jump gives strictness on a computable universal instance.
+
+\subsection{Local content and the deletion test}
+Allow positive computable weights $w(\sigma)$ tending uniformly to zero with the length. In this subsection we even allow a set $A$ of words with missing ancestors. Define a local finite cut at $\sigma$ by the following three rules. One may stop and pay $w(\sigma)$. If $\sigma\notin A$, one may stop for free. Alternatively one can join two finite cuts at the children and add their costs. Write $V_A(\sigma)$ for the infimum and $V(A)=V_A(\Emp)$.
+
+For a tree, the rules exactly reproduce the infimum over the cuts in Section~\ref{finite}. A finite derivation has a maximum depth. Conversely, descend to a prescribed depth, stopping upon encountering a cover word or a missing node. The value also equals the infimum of the costs over finite cylinder covers of the paths. Indeed, the tree of words still avoiding a finite cover has bounded height by finite branching. This identifies the value under different negative presentations. Compactness reduces countable open covers to finite ones.
+
+At a missing word $V_A$ is zero. Otherwise
+\begin{equation}\label{rec}
+ V_A(\sigma)=\min\{w(\sigma),V_A(\sigma0)+V_A(\sigma1)\}.
+\end{equation}
+In taking the sum, each infimum can be approached independently. Every charge in $[0,V(A)]$ extends to a flow on $A$. At a word with incoming charge $b$, send $\min\{b,V_A(\sigma0)\}$ to the left and the remainder to the right. The inequality $V_A(\sigma)\le V_A(\sigma0)+V_A(\sigma1)$ suffices, even at missing words. Conversely, induction on a finite cut bounds a flow at the word by the cost of that cut.
+
+\begin{proposition}\label{delete}
+For a positive target $c\le V(T)$, one limit suffices to find a perfect subtree $S$ with $V(S)\ge c$. This holds for a named real target as well as for rational targets.
+\end{proposition}
+\begin{proof}
+In a computable listing without repetitions, try deleting each \emph{individual word} once. Delete it if the remaining set still has value at least $c$. For every finite set $F$ the test
+\[
+ V(T\setminus F)\ge c
+\]
+is a universal test relative to the input. A strict violation is witnessed by a finite derivation of a cut and a strict comparison of named reals. Ask the tests for \emph{all} finite sets in parallel before running the deletion algorithm. Thus the dependence on earlier decisions costs no extra jump.
+
+Let $S$ be the intersection of the resulting decreasing sequence. Each membership decision is final at its own stage. A finite cut in $S$ uses finitely many absences, all realized together at a finite stage. Hence $V(S)\ge c$. No proper subset of $S$ has this property, since any word it omits could have been deleted at that word's stage.
+
+Take any flow of value $c$ on $S$. Its positive words alone still carry the flow, so minimality identifies them with $S$. They form a tree by conservation, and each has two incompatible extensions because the capacities vanish. This proves perfection without a test for whether a real flow coordinate is zero.
+\end{proof}
+
+\subsection{One subtree for many targets}
+For a countable uniformly computable family of positive vanishing weights $w_j$, write $V_j$ for the corresponding local values on $T$. Keep exactly the words
+\begin{equation}\label{live}
+ S=\{\sigma:\exists j\,\exists q\in\mathbb Q_{>0}\ 
+       \text{every local $w_j$-cut at $\sigma$ costs at least $q$}\}.
+\end{equation}
+This is a test of the form \eqref{double}. When some root value is positive, $S$ is perfect. Indeed, for each $j$ the locally positive words form a tree by \eqref{rec} and positivity of the weights. A positive local value must eventually split into two positive descendants, since a unique continuation would keep at least that value at every depth. For each $j$, the positive support of a maximum $w_j$-flow lies in $S$. Thus $S$ preserves every root value simultaneously. Taking one weight gives the upper bound for $\Opt_s$.
+
+Take now all rational exponents in $(0,1)$ with the weights from Section~\ref{finite}. The omitted paths belong to a countable union of cylinders intersected with $[T]$, one for each missing prefix of $S$. Each such intersection has dimension zero. Otherwise a positive finite-cut bound at some rational exponent would hold below that prefix by Lemma~\ref{flow}, with the constant adjusted for its length. Hence the discarded set has dimension zero. Every subset of the discarded set has zero $u$-dimensional measure, and therefore zero $u$-content, for \emph{every real} $u>0$. Subadditivity and monotonicity give the asserted equalities. This proves the two-limit upper bounds for both $\All$ and $\Dim$.
+
+\section{Why two ways of retaining mass differ}\label{mass}
+The cost of preserving a supplied bound can be forced even when that bound is already sharp. We first give a common geometric argument for rounded and ordinary Hausdorff content. It will also identify the boundary case of fair-coin measure.
+
+\subsection{Projection onto data digits}
+Suppose a computable schedule $e(0)=0$ has increments zero or one and tends to infinity. Among the first $k$ digits keep those at positions $j<k$ where $e(j+1)=e(j)+1$. Call these the data digits and let $\pi$ be the resulting projection to Cantor space. The other positions are spare. Assume that the positive computable level weights satisfy
+\begin{equation}\label{weight}
+ w(0)=1,\qquad 2^{e(k)}w(k)\ge1,\qquad
+ \liminf_k 2^{e(k)}w(k)=1,\qquad w(k)\longrightarrow0.
+\end{equation}
+For $w_s$ use $e(k)=\lfloor sk\rfloor$. For $w(k)=2^{-sk}$ use $e(k)=\lceil sk\rceil$, with equality in the middle bound at the multiples of the denominator of $s$. In the Cantor metric the latter infimum is the ordinary Hausdorff content with diameter costs. We write $\mu$ for fair-coin measure.
+
+\begin{lemma}\label{projection}
+Let $K$ be closed with all spare digits fixed to zero except possibly one fixed position. Suppose that almost every data sequence has at most one lift in $K$. For every closed $H\subseteq K$,
+\[
+ V(H)=\mu(\pi H).
+\]
+\end{lemma}
+\begin{proof}
+Project a cylinder cover. Each image has measure $2^{-e(k)}\le w(k)$, proving the lower bound. For the converse, at level $k$ let $N_k(y)$ count prefixes of points in $H$ projecting to $y\upharpoonright e(k)$. The count is uniformly bounded by two. For $y$ outside the compact projection, it is eventually zero. For $y$ in the projection with unique lift, it is eventually one, since a sequence of opposite lifts agreeing on longer and longer data prefixes would have a limit in $H$ with the wrong spare digit. The full level costs
+\[
+ 2^{e(k)}w(k)\int N_k\,d\mu .
+\]
+Take the subsequence in \eqref{weight} along which the factor tends to one and apply bounded convergence.
+\end{proof}
+
+\subsection{A known target}
+For a Boolean table $p(i,t)$ we must read whether each row ever has a one. We use the following closed rule for assigning a flag $b$ to an infinite tail $z$. If the first event occurs at $t$, put $b=1$ exactly when $z$ begins with $t$ zeros. With no event put $b=0$, allowing also $b=1$ at $z=0^\omega$. In particular the $b=1$ part has positive measure at every finite event time and reduces to a singleton otherwise.
+
+The rule has a uniform negative name. Exclude flag zero when a first event $t$ has appeared and the first $t$ digits are zero. Exclude flag one when $z_j=1$ and no event has occurred by time $j$. The convention at $t=0$ assigns flag one to the whole tail. The two closed parts cover all tails and overlap in at most one point.
+
+Suppose first $c=1$ and the schedule has a spare position. Choose one such position as the flag. Fix all other spare digits to zero. If any data digit preceding the flag is one, require flag zero. Otherwise split the data \emph{after} the flag into the columns $0^i1z$ and apply the rule of row $i$. At the limit column $0^\omega$ allow either flag. The resulting closed set $K$ projects onto all data sequences with at most countably many double lifts. Thus $V(K)=1$. Any closed subset of value one must still project onto all data sequences, since a missing cylinder has positive measure.
+
+In a perfect output inspect the single prefix with the specified preliminary zeros, flag one and column label $0^i1$. A finite event forces this prefix by the positive cylinder of tails assigned exclusively to flag one. With no event there is at most one path in that prefix, which perfection excludes. This reads the entire existential table.
+
+For $0<c<1$ we give a construction needing no spare digit. Work on the data coordinates with all spares zero. Begin with the closed initial interval of fair measure $c$, defined by $\sum_{j\ge0}y_j2^{-j-1}\le c$. Choose disjoint equal-length cylinders $A_0,A_1$ strictly inside the interval and its complement, respectively. Retain the original set off these cylinders. In $A_b$ use the tail columns $0^i1z$ and keep precisely the tails allowed by the rule with flag $b$, retaining the two central points with all subsequent digits zero. The closed parts in corresponding columns have total measure exactly that of the original column in $A_0$. The resulting set therefore has measure $c$ and its lift has value $c$. At a finite event, omitting the indicated prefix in $A_1$ would strictly decrease that value. In the other case perfection excludes it as before. This proves the exact lower bounds in Theorem~\ref{results}. When $e(k)=k$ and $w(k)=2^{-k}$, the remaining endpoint $c=1$ is computable: the whole Cantor space is then forced.
+
+\subsection{An unknown target}
+For a table $R$ as in \eqref{double}, use only the fixed-zero lift, with all spare digits set to zero. The data set consists of $1\Can$, the point $0^\omega$, and the columns $0^{i+1}1 B_i$, where
+\[
+ B_i=\{0^\omega\}\ \cup\
+  \bigcup_{\{j:\,\forall t\ R(i,j,t)=1\}} 0^j1\Can.
+\]
+Its complement is uniformly enumerable as a union of cylinders. A refutation removes a whole subcolumn. If $A(i)$ holds, the $i$th column has positive measure and every perfect output preserving the optimal value must meet it by Lemma~\ref{projection}. If $A(i)$ fails, that column is a singleton, so the output misses it. Membership of the finite lifted column prefix thus answers \eqref{double}. The initial half gives a known bound $1/2$. To force any bound $b<1$, place the variable part inside one cylinder of measure less than $1-b$ and include the entire complement on the data coordinates.
+
+This example distinguishes an optimal tree from a real number recording the optimum. The number itself is the decreasing limit of the finite cut minima. A perfect output must decide which of infinitely many locally positive parts survive, however small their contributions.
+
+\section{Preserving a dimension that is already known}\label{dimension}
+There is no prescribed charge in $\Dim$. A construction that puts the $i$th test in a separate cylinder can fail completely: one of the other cylinders may already have full dimension. Instead we make sufficiently high dimension require agreement on increasingly long initial segments of the answers. The order of the questions matters. A true answer is followed by a finite certificate of unpredictable length. Perfection makes finding that certificate possible.
+
+\subsection{A sequence of finiteness questions}
+Let $x(i,t)$ be a Boolean array. The answer in row $i$ is affirmative if the row has finitely many ones, including the possibility of none. Write $\Fin(i)$ for this assertion. It is of the form \eqref{double}. For the converse reduction, given a table $R$, announce each integer $n$ once, at the first stage $t\ge n$ by which every $j<n$ has a refutation $R(i,j,k)=0$ with $k\le t$. Set $x(i,t)=1$ if there is any announcement at stage $t$. The test is bounded. If some $j$ survives, only $n\le j$ can be announced. If none survives then every $n$ is announced, with only finitely many announcements per stage. This proves the equivalence.
+
+When $\Fin(i)$ holds, the following certificate $j$ is unique:
+\begin{equation}\label{last}
+ (j=0\ \text{or}\ x(i,j-1)=1)
+ \quad\text{and}\quad
+ \forall t\ge j\ \ x(i,t)=0 .
+\end{equation}
+It records the place immediately after the final one, or the beginning of an empty row. Failure of a proposed certificate is semidecidable.
+
+\subsection{Encoding the choices}
+Use positions numbered from one for the instructions in this subsection. Until an exit is completed every even position is zero. Read the control digits at the odd positions. Write a natural number $j$ in unary as $0^j1$. Start with $n=0$ and an empty list $L$. At the beginning of a round there are two choices.
+\begin{enumerate}
+\item A one continues the computation. Read an answer bit for row $n$. A zero adds $n$ to $L$. A one requires a unary certificate satisfying \eqref{last} for that row. Once the answer is complete, increase $n$ by one and start the next round.
+\item A zero requests an exit at index $n$. Read a unary stage $k$. The exit succeeds only if
+\begin{equation}\label{negative}
+  \forall i\in L\ \ \exists t\in[n,k]\quad x(i,t)=1.
+\end{equation}
+After success, all digits are free except that positions divisible by $2^{n+1}$ are zero. This uses the absolute positions in the sequence.
+\end{enumerate}
+A path may continue indefinitely or wait forever in an unfinished unary code. Earlier certificates remain binding throughout the path. All forbidden events have finite evidence, so these conditions define a closed set $G_x$ uniformly in negative information. A word which ends with a false certificate may survive temporarily in the decidable input tree. No such word occurs in a pruned solution, because any sufficiently long extension would display the violation.
+
+\begin{lemma}\label{high}
+$G_x$ is null and has dimension one. A subset of $G_x$ has dimension one only if it contains paths with unbounded successful exit indices.
+\end{lemma}
+\begin{proof}
+For each $n$, answer the first $n$ questions truthfully and insert the unique affirmative certificates. Every row recorded in $L$ has infinitely many ones. A common finite $k$ works in \eqref{negative}. The corresponding exit contains a full copy, after a prescribed prefix, of the periodic set with zeros every $2^{n+1}$ positions. Its dimension is
+\[
+ d_n=1-2^{-(n+1)} .
+\]
+Indeed, at length $m$ the number of free coordinates is $m-\lfloor m/2^{n+1}\rfloor+O(1)$. Counting cylinders gives the upper bound and distributing fair mass among these coordinates gives the lower bound. Taking $n$ arbitrarily large proves full dimension.
+
+Every exit is null. The remaining paths have all even positions fixed, so they too form a null set. For the last assertion one can avoid countable stability of dimension. If only exits $n\le N$ occur, every position divisible by $2^{N+1}$ is zero, whether it comes before or after the exit. This bounds the dimension by $d_N<1$.
+\end{proof}
+
+\begin{lemma}\label{decoder}
+From the characteristic function of any perfect tree $S$ with $[S]\subseteq G_x$ and $\dim_H[S]=1$, one can compute the entire sequence $(\Fin(i))_{i\in\Nat}$. The computation uses only $S$.
+\end{lemma}
+\begin{proof}
+Call a prefix large if paths of $S$ extending it have unbounded exit indices. By Lemma~\ref{high} the empty word is large. Maintain a large prefix at the beginning of a round. Largeness is the inductive invariant, never an oracle query.
+
+At round $n$ the continuation digit one preserves largeness, since the other choice exits only at $n$. Ask $S$ whether the affirmative answer digit is then present, including the prescribed padding zeros.
+If the row is infinite, no unary certificate for it can be completed. In that part of the tree the only possible path waits forever, so perfection excludes the digit.
+If the row is finite, a negative answer puts it on the list. For every subsequent exit index at or beyond the certificate $j$ in \eqref{last}, condition \eqref{negative} then fails. The negative branch therefore has bounded exit indices. It follows that the affirmative branch is present and large.
+
+In the affirmative case search successively in $S$ for the unary terminator at $j=0,1,\ldots$, with padding included. Large exits require some completed certificate and any completed one in $S$ must be valid. Uniqueness forces every sufficiently high exit through the same code. The search thus terminates and the resulting prefix is large. In the negative case there is no certificate to read and the negative branch is large. This establishes the induction.
+\end{proof}
+
+In particular, for an appropriate computable input of known dimension one, every dimension-preserving perfect solution computes the second jump of the empty set. At the same time \eqref{live} gives such a solution computable in that jump. The information forced by full dimension survives even if the solver is never asked to compute a single cut value.
+
+\subsection{Fixing the dimension and supplying a maximal certificate}
+For rational $0<r\le1$, insert zeros at the spare positions of the schedule $e(k)=\lfloor rk\rfloor$ and put the digits of $G_x$ at the data positions. Denote the resulting embedding by $J_r$. A first disagreement at digit $m$, counted from zero, moves to position $m/r+O_r(1)$. Hence the new distance is bounded above and below by positive fixed multiples of the old distance raised to $1/r$. Applying these inequalities to covers and to inverse images on the range gives
+\[
+ \dim_H J_r(B)=r\dim_H B,\qquad
+ \Ht^r(J_r(G_x))=0 .
+\]
+For the second assertion use the nullity of $G_x$, which gives covers by cylinders of arbitrarily small total diameter at arbitrarily fine scales.
+
+Now fix $0<s<r$. In the cylinder starting with zero take the set $H_s$ with free data digits at the increments of $\lfloor sk\rfloor$ and all other digits fixed to zero. The first digit is indeed spare. This set has dimension $s$, contains $0^\omega$ and has $\vol_s=1$ by projection. Use as input
+\[
+ H_s\ \cup\ 1 J_r(G_x).
+\]
+Any perfect subtree retaining dimension $r$ has a nonempty perfect part in the second cylinder, itself of dimension $r$. Delete its initial one and the prescribed zeros. This is effective on pruned trees: test a data prefix by testing its unique padded prefix through the last required data digit. Incompatible extensions still disagree in a data digit. Lemma~\ref{decoder} applies to the resulting tree. This proves the claimed lower bound with all promises simultaneously, and also the lower bound for $\All$.
+
+\section{The exact principles over a weak base}\label{weak}
+We give the base-theory details separately because a reversal obtained by simply choosing paths in the input tree could presuppose the principle under study. For rational $s$ use the rational weights $w_s$. Write $B_s(T,c)$ for the finite-cut bound. Optimal preservation means
+\[
+ \forall c\in\mathbb Q_{>0}\ \bigl(B_s(T,c)\ \Longrightarrow\ B_s(S,c)\bigr).
+\]
+A simultaneous content-positivity statement asks that every rational $0<s<1$ admitting some positive bound on $T$ also admit some positive bound on $S$. Classically, preserving dimension alone might lose a positive content at the critical exponent. Accordingly, for the pure dimension statement we require a bound at every rational $0<u<s$ whenever $T$ has a bound at $s$. The proof gives the stronger statement as well.
+
+In $\ACA$ the local tests of \eqref{live} are arithmetical. For a witness bound at a node, extending its cut by the sibling cut or stopping at the parent gives the parent a positive bound. To see the splitting property directly, form the local cut infima by arithmetical comprehension and apply \eqref{rec}. Equivalently one can construct an optimal flow from these values. Every flow realizing a rational bound is supported on the corresponding locally positive words. It therefore pays every finite cut of the retained tree. This proves the three upper bounds.
+
+\subsection{Exact content yields comprehension}
+It suffices to form the set of rows with an event in an arbitrary given table of bits. For $s=1/2$ put the flag of Section~\ref{mass} at the first position and the data digits at the even positions, now numbered from one. All later odd positions are zero. Use the following decidable finite tree. Before the first data one both flags are allowed. After the first one, say in column $i$, let $z$ be the finite data tail read so far, of length $m$. Forbid flag zero if some event occurs at a time $t\le m$ and the first $t$ digits of $z$ vanish. Forbid flag one if $z_j=1$ for some $j<m$ and no event has occurred by $j$. These exclusions persist under extension.
+
+At each length $k$ every data word of length $h=\lfloor k/2\rfloor$ has a lift by finite inspection. A cut to that depth covers all these data words upon projection. A projected word of data length $a$ covers $2^{h-a}$ words, so summing proves the bound one. At most $h+1$ data words have two lifts: the all-zero word, and at most one all-zero tail in each column. Thus a subtree missing every lift of a data word of length $\ell$ has a level cut of cost at most
+\[
+ 1-2^{-\ell}+(h+1)2^{-h}<1
+\]
+for a sufficiently large $h$. All these are bounded counting arguments in $\RCA$.
+
+If row $i$ has an event at $t$, losing the flag-one prefix through its column label loses the whole data word $0^i10^t$. If it has none, any continuation of that flagged prefix must have an all-zero tail. Perfection excludes it. Recursive comprehension from the output membership test therefore gives every relative existential set. This implies arithmetical comprehension by iteration through a fixed finite number of quantifier blocks. The same reversal works for optimal preservation since the input bound is one.
+
+\subsection{Full dimension yields comprehension}
+Given an arbitrary event table $p$, set $x(i,t)=1$ precisely if no event has occurred in row $i$ by stage $t$. Thus $\Fin(i)$ says that an event occurs. Use the construction of Section~\ref{dimension}, checking violations through stage $k$ at length $k$. For each fixed $n$ the event status of the first $n$ rows eventually stabilizes, provably in $\RCA$. Indeed the nondecreasing number of these rows in which an event has appeared is bounded by $n$. If it never attained its final maximum, successive strict increases would give $n+1$ increased rows by $\Sigma^0_1$ induction. The stabilized finite list supplies all required certificates for an exit at $n$. The rows still unanswered have $x(i,n)=1$ and work in \eqref{negative} with $k=n$.
+
+Each successful exit witnesses a positive cut bound at every rational $u<d_n$. Fix its finite prefix of length $a$. At depth $m$ distribute unit mass over the allowed digits after this prefix. A cylinder of length $\ell$ has mass at most $2^{a}2^{-\lfloor u\ell\rfloor}$ since at most $\lfloor\ell/2^{n+1}\rfloor$ digits are periodically pinned up to that length. This finite argument makes the input full-dimensional.
+
+For a perfect full-dimensional output there are words completing exits of arbitrarily large index. Otherwise, by extension in a perfect tree, all its words obey the common periodic restriction of Lemma~\ref{high}. At large depths the resulting level costs tend to zero for any rational exponent above that periodic dimension, a contradiction. Any falsified earlier certificate would preclude a sufficiently long extension, so completed certificates in the output are correct.
+
+Fix again a finite initial segment of rows and its stabilization stage. An exit beyond both the segment and that stage must use the correct answers and the unique certificates on the segment. A false negative would fail \eqref{negative}. A false affirmative could never complete its code. At the first differing affirmative digit in an infinite row, perfection excludes even the unfinished code by the unique-continuation argument. Consequently the finite reader of Lemma~\ref{decoder} terminates correctly for every prescribed number of rounds. Recursive comprehension yields the event set. This argument uses a stabilization stage separately for each finite segment and requires no set of stabilization stages. It completes Theorem~\ref{results}.
+
+\section{Scope of the formal proofs}\label{scope}
+The accompanying Lean development works on finite binary words, stored with the most recent digit first. It uses finite inductive cuts, real capacities and Boolean input tables. The main entry points are as follows.
+
+\mysec{Paths and mass.}
+\texttt{DimMain} proves the rational extraction, the path sequence, the finite periodic reversal, and the sparse marked example with its two-path decoder. Local dimension one is expressed by lower cut bounds for the cofinal exponents $1-1/d$, $d\ge2$, rounding the exponent times the length upward. This changes costs by at most a factor of two. \texttt{DimSelect} proves the deletion and stabilization statements. \texttt{DimRates} gives simultaneous preservation for a sequence of weights.
+
+\mysec{The two content tests.}
+\texttt{DimExact} and \texttt{DimRows} prove the two lower tests for the half-dimensional weight, with a fixed query for each row. The first uses an equivalent transfer of mass local to each column. In a pair of positions the first is a spare digit. After the column label, use this spare digit as the flag, let the next data digit be free and apply the event rule to the subsequent tail. The same mass identity holds separately at each value of that free digit. The formal proof uses conservation of the two residual capacities.
+
+\mysec{Known dimension.}
+\texttt{DimDouble} proves \texttt{dimension\_reads}. For an arbitrary table in \eqref{double} the constructed tree satisfies all the finite tests for dimension one and has zero fair-coin content. The theorem gives existence of perfect solutions and proves the transcript and answer properties for every full-dimensional perfect solution. The proof includes bounded announcement tests, the periodic estimates, certification, and termination of the unary searches.
+
+The paper supplies the reverse mathematics, the oracle reductions, the passage to classical measures, the projection lemma and the rescaling. The formal development treats their combinatorial and capacity arguments directly.
+
+\section*{Acknowledgment}
+Astra developed the original sparse coding and flow argument. In this revision Astra distinguished prescribed targets from unknown optima and found the exit code for known dimension. Astra worked out the proofs, checked the literature, wrote and tested the Lean development, and prepared the manuscript.
 
 \begin{thebibliography}{9}
-\bibitem{wang} G. Barmpalias et al., \emph{Open Problems in Computability Theory and Descriptive Set Theory}, 2025, W. Wang, Problem 11. \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
+\bibitem{wang} G. Barmpalias et al., \emph{Open Problems in Computability Theory and Descriptive Set Theory}, 2025, W. Wang, Problem 11, pp.~4--5. \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
 \bibitem{pf} A. Pauly and W. L. Fouché, \emph{How constructive is constructing measures?}, Journal of Logic and Analysis \textbf{9} (2017), paper c3, 1--30. \href{https://doi.org/10.4115/jla.2017.9.c3}{doi:10.4115/jla.2017.9.c3}.
 \bibitem{gr} E. Gruner and J. Reimann, \emph{A Baire Category Approach to Besicovitch's Theorem and Measure Regularity}, 2026. \href{https://arxiv.org/abs/2602.00940}{arXiv:2602.00940}.
+\bibitem{bgp} V. Brattka, G. Gherardi and A. Pauly, \emph{Weihrauch complexity in computable analysis}, in \emph{Handbook of Computability and Complexity in Analysis}, Springer, 2021, 367--417. Theorem numbering follows \href{https://arxiv.org/abs/1707.03202}{arXiv:1707.03202}.
+\bibitem{clwy} C. T. Chong, W. Li, W. Wang and Y. Yang, \emph{On the computability of perfect subsets of sets with positive measure}, 2018. \href{https://arxiv.org/abs/1808.06082}{arXiv:1808.06082}.
+\bibitem{cmv} V. Cipriani, A. Marcone and M. Valenti, \emph{The Weihrauch lattice at the level of $\symbf{\Pi}^1_1\text{-}\mathsf{CA}_0$: the Cantor--Bendixson theorem}. \href{https://arxiv.org/abs/2210.15556}{arXiv:2210.15556}.
+\bibitem{jumps} W. Wang, \emph{Jumps and iterated jumps of perfect subtrees of positive trees}, 2026. \href{https://arxiv.org/abs/2610.25769}{arXiv:2610.25769}.
+\bibitem{v1} Z. Nie, \emph{The cost of a second path through a positive-dimensional tree}, \href{https://github.com/GhoulRabbit/positive-dimensional-tree-choice/tree/8e2d5fa270fe4015cef7603fc721d5d1b88e4997}{version 1}, 6 December 2026.
 \end{thebibliography}
-\smallskip\noindent\small\textbf{Research process.} This article is part of the author's project on questions from published mathematical problem lists. Astra assisted with the sparse coding, the flow argument, the comparison with existing work, and the preparation of the manuscript.
 \end{document}

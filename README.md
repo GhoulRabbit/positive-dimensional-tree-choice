@@ -1,19 +1,25 @@
 # The cost of a second path through a positive-dimensional tree
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/positive-dimensional-tree-choice/tree/8e2d5fa270fe4015cef7603fc721d5d1b88e4997)
 
-[Paper page and citation](https://ghoulrabbit.github.io/positive-dimensional-tree-choice/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper page](https://ghoulrabbit.github.io/positive-dimensional-tree-choice/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## How strong are the positive Hausdorff dimension analogues of the perfect-subtree principles? What is the Weihrauch degree of finding two distinct paths in a positive-dimensional binary tree?
+## How strong is finding a perfect subtree of the same Hausdorff dimension? What is the cost of a second path through a positive-dimensional binary tree?
 
-For the finite-cover Hausdorff dimension interpretation of Wang’s Tianyuan Problem 11, P⁻, P and P⁺ are each equivalent to WKL₀. The two-path, countably-many-path, perfect-subtree and positive-dimensional-perfect-subtree tasks all have the uniform degree Cℕ × WKL. One unmarked path costs WKL. The extra discrete choice persists with a known point in a perfect null input of local dimension one, and disappears with a supplied exponent and lower content bound.
+For Wang’s Tianyuan Problem 11, one unmarked path costs WKL. Two paths, countably many distinct paths, a perfect subtree and a positive-dimensional perfect subtree have degree Cℕ × WKL. This lower bound survives on perfect null closed sets with local dimension one everywhere and a known point. A supplied exponent and lower bound reduce the positivity task to WKL. In version 2, even a subtree merely required to keep the known dimension one must answer arbitrary simultaneous existential-universal tests. A single subtree preserving every positive power content and measure costs exactly as much. Over RCA₀, exact retention of a given positive bound, optimal retention and dimension preservation are each equivalent to ACA₀.
 
-[Wei Wang, Tianyuan Problem 11](https://arxiv.org/abs/2507.03972) · [Pauly and Fouché on computable measures](https://doi.org/10.4115/jla.2017.9.c3) · [Gruner and Reimann on Hausdorff measure regularity](https://arxiv.org/abs/2602.00940)
+[Wei Wang, Tianyuan Problem 11](https://arxiv.org/pdf/2507.03972#page=5) · [Pauly and Fouché, flows and dimension](https://doi.org/10.4115/jla.2017.9.c3) · [Chong, Li, Wang and Yang, positive measure](https://arxiv.org/abs/1808.06082) · [Wang, jumps of perfect subtrees](https://arxiv.org/abs/2610.25769)
 
-## 把正测度二叉树改成正豪斯多夫维数，选出两条不同路径和找正维完美子树各需要多强的公理或计算能力？
+## 正维二叉树中找两条不同路径需要多强的公理？原树维数已知为一，构造同维完美子树还要几次极限？
 
-对 Wei Wang 在天元研讨会第 11 题提出的替换，在有限覆盖的维数编码下，三条原理都等价于弱柯尼希引理。就一致算法而言，找两条不同路径跟构造正维完美子树同样难，比只找一条路径多出一次自然数上的闭选择。即便已经知道一个点，集合完美、零测且处处局部满维，这个差异仍存在。
+Wei Wang在天元研讨会第 11 题中提出把正测度换成正维数。有限覆盖定义下，三条原理都等价于弱柯尼希引理。统一求解时，找两条不同路径与构造正维完美子树同样难。第二版区分了三个要求。精确保住给定的正容量下界需要一次极限。保住未知最优值需要两次。即使预先给定原树维数为一，只要求完美子树仍有维数一，也需要两次。这个代价足以同时保住每个正指数的豪斯多夫测度和内容。
 
-**Subject areas** · Reverse mathematics · Computable analysis · Hausdorff dimension · Weihrauch reducibility · Perfect trees
+## Formal verification
 
-**Citation** · Zirun Nie, *The cost of a second path through a positive-dimensional tree*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/positive-dimensional-tree-choice/) · [Citation file](CITATION.cff).
+The Lean development treats the finite-cut and flow arguments, sparse marked sets, exact and optimal content tests and the full-dimension coding and decoding theorem. The paper gives the interpretations in reverse mathematics and Weihrauch reducibility, the classical measure comparisons and the general rescaling arguments.
+
+Lean 4.19.0 rebuilt all 31 modules in an empty object directory. The verification record reports the axiom dependencies of 271 declarations. [Main file](lean/DimMain.lean) · [Scope and reproduction](lean/README.md)
+
+## Citation
+
+Zirun Nie. The cost of a second path through a positive-dimensional tree. Preprint, version 2, 2026-12-12. https://ghoulrabbit.github.io/positive-dimensional-tree-choice/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/positive-dimensional-tree-choice/tree/8e2d5fa270fe4015cef7603fc721d5d1b88e4997).
